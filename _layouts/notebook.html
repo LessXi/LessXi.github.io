@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+<link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+<meta name="description" content="{{ page.description | default: site.description | strip | escape }}">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/notebook.css">
+<script>try{if(localStorage.getItem('ft-mode')==='dark')document.documentElement.dataset.mode='dark'}catch(e){}</script>
+</head>
+<body id="top">
+<header class="top"><div class="shell toolbar">
+<a class="brand" href="/" aria-label="LessXi 博客首页"><img src="/assets/mark.svg" alt="" width="33" height="33">LessXi</a>
+<nav aria-label="主导航">
+<a href="/#posts" id="navhome">文章</a><button data-popup="labs">实验室</button><button data-popup="bio">关于</button></nav>
+<div class="util"><button class="icon" aria-label="搜索文章" title="搜索文章" data-popup="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button>
+<button class="icon" aria-label="切换深浅主题" title="切换深浅主题" id="mode"><svg viewBox="0 0 24 24" class="moon"><path d="M20.5 14.6A9 9 0 0 1 9.4 3.5 9 9 0 1 0 20.5 14.6Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5m0-14.4-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg></button></div>
+</div><div id="progress"></div></header>
+<main class="shell">{{ content }}</main>
+<footer class="shell foot"><span>© LessXi　·　从 Flash 到 Token</span><a href="#top" id="toTop">回到顶部</a></footer>
+<dialog id="bio" aria-labelledby="bioheading"><button class="close" aria-label="关闭">×</button>
+<h2 id="bioheading">关于这本手记</h2><p>我是 LessXi，做过智能手表的存储驱动和硬件适配。以前关心一个读请求花了多久，现在也好奇模型为了回答一句话，究竟发起了多少次这样的请求。</p><p>我从 llama.cpp 开始学起。这里会保留那些想错的地方，也会把能复现的实验和源码放在一起。</p><p><a class="home-link" href="https://github.com/LessXi" rel="me">GitHub · LessXi</a></p></dialog>
+<dialog id="find" aria-labelledby="sheading"><button class="close" aria-label="关闭">×</button><h2 id="sheading">搜索文章</h2><input type="search" id="query" aria-label="搜索标题、摘要或标签" placeholder="搜索标题、摘要或标签" autocomplete="off"><div class="results" aria-live="polite">
+{% for post in site.posts %}<a href="{{ post.url }}" data-info="{{ post.tags | join: ' ' | escape }} {{ post.description | escape }}">{{ post.title | escape }}</a>{% endfor %}
+</div><p id="none" hidden>{% if site.posts.size == 0 %}目前还没有发布文章。{% else %}没有匹配的文章，试试其他关键词。{% endif %}</p></dialog>
+<dialog id="labs" aria-labelledby="labheading"><button class="close" aria-label="关闭">×</button><h2 id="labheading">实验室</h2>
+<div class="results">{% assign labs = site.posts | where: "lab", true %}
+{% for post in labs %}<a href="{{ post.url }}">{{ post.title | escape }}</a>
+{% else %}<p>这里会收录文章里的小实验，附上能自己跑的代码和实测记录。目前还没有公开的实验。</p>{% endfor %}</div>
+</dialog>
+<script src="/assets/notebook.js"></script>
+</body></html>

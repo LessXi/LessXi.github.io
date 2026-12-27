@@ -1,0 +1,28 @@
+---
+layout: notebook
+---
+<section id="home">
+<div class="hero">
+<div class="intro">
+<div class="kicker">端侧 AI　/　工程手记</div>
+<h1>从 <span>Flash</span> 到 <em>Token</em></h1>
+<p>以前给手表写存储驱动。现在想弄清楚，<br class="wide">大模型怎样在小设备上跑起来。</p>
+</div>
+{% include chip.html %}
+</div>
+<div class="listhead" id="posts"><h2>最新文章</h2>
+{% if site.posts.size > 0 %}<span class="muted">{{ site.posts.size }} 篇文章</span>{% endif %}</div>
+<div class="posts">
+{% for post in site.posts %}
+<a class="post" href="{{ post.url }}">
+<div class="metacol"><time>{{ post.date | date: "%Y.%m.%d" }}</time><small>{{ post.series }}</small></div>
+<div class="tease"><h3>{{ post.title | escape }}</h3><p>{{ post.description | escape }}</p><div class="tags">{% for tag in post.tags %}<span>{{ tag }}</span>{% endfor %}</div></div><span class="read">阅读全文</span>
+</a>
+{% else %}
+<div class="empty">
+  <div class="note-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6H7a3 3 0 0 0-3 3v20a3 3 0 0 0 3 3h19a3 3 0 0 0 3-3V17M10 25h6l16-16-6-6-16 16v6ZM23 6l6 6M10 12h4"/></svg></div>
+  <div><h3>第一篇还在写。</h3><p>最近在学 llama.cpp。等手上的几个实验做完，我会把过程和踩过的坑一起写下来。</p></div>
+</div>
+{% endfor %}
+</div>
+</section>

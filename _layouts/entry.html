@@ -1,0 +1,12 @@
+---
+layout: notebook
+---
+<section id="read">
+<div class="backline"><a href="/">从 Flash 到 Token</a><span>/</span>{{ page.series }}</div>
+<header class="heading"><h1 tabindex="-1">{{ page.title | escape }}</h1>
+<div class="byline"><b>LessXi</b><time>{{ page.date | date: "%Y.%m.%d" }}</time><span>{{ page.tags | join: '　' }}</span></div>
+</header>
+<div class="reader"><article>{{ content }}</article>
+<aside><div class="sticky"><h3>本文目录</h3><nav id="toc" aria-label="文章目录"></nav><a class="home-link" href="/">返回文章列表</a></div></aside>
+</div>
+</section>

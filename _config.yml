@@ -1,0 +1,30 @@
+title: 从 Flash 到 Token
+description: LessXi 的端侧 AI 手记。记录一个做过手表存储驱动的工程师，怎样从 llama.cpp 学起。
+url: "https://lessxi.github.io"
+baseurl: ""
+lang: zh-CN
+timezone: Asia/Shanghai
+markdown: kramdown
+highlighter: rouge
+permalink: /posts/:title/
+show_drafts: false
+future: false
+unpublished: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: entry
+      series: 端侧 AI 手记
+exclude:
+  - README.md
+  - _drafts
+  - review
+  - private
+  - local-review
+  - dist
+  - upload
+  - vendor
+  - Gemfile
+  - Gemfile.lock
