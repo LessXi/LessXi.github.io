@@ -19,9 +19,9 @@
 <button class="icon" aria-label="切换深浅主题" title="切换深浅主题" id="mode"><svg viewBox="0 0 24 24" class="moon"><path d="M20.5 14.6A9 9 0 0 1 9.4 3.5 9 9 0 1 0 20.5 14.6Z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.8 4.8l1.5 1.5m11.4 11.4 1.5 1.5m0-14.4-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg></button></div>
 </div><div id="progress"></div></header>
 <main class="shell">{{ content }}</main>
-<footer class="shell foot"><span>© LessXi　·　从 Flash 到 Token</span><a href="#top" id="toTop">回到顶部</a></footer>
+<footer class="shell foot"><span>© LessXi　·　{{ site.title | escape }}</span><a href="#top" id="toTop">回到顶部</a></footer>
 <dialog id="bio" aria-labelledby="bioheading"><button class="close" aria-label="关闭">×</button>
-<h2 id="bioheading">关于这本手记</h2><p>从 llama.cpp 学起，记下我做过的实验和一路上遇到的问题。</p><p><a class="home-link" href="https://github.com/LessXi" rel="me">GitHub · LessXi</a></p></dialog>
+<h2 id="bioheading">关于{{ site.title | escape }}</h2><p>学 AI 时遇到有意思的问题，我会把自己怎么想、怎么试的写在这里。</p><p><a class="home-link" href="https://github.com/LessXi" rel="me">GitHub · LessXi</a></p></dialog>
 <dialog id="find" aria-labelledby="sheading"><button class="close" aria-label="关闭">×</button><h2 id="sheading">搜索文章</h2><input type="search" id="query" aria-label="搜索标题、摘要或标签" placeholder="搜索标题、摘要或标签" autocomplete="off"><div class="results" aria-live="polite">
 {% for post in site.posts %}<a href="{{ post.url }}" data-info="{{ post.tags | join: ' ' | escape }} {{ post.description | escape }}">{{ post.title | escape }}</a>{% endfor %}
 </div><p id="none" hidden>{% if site.posts.size == 0 %}目前还没有发布文章。{% else %}没有匹配的文章，试试其他关键词。{% endif %}</p></dialog>
