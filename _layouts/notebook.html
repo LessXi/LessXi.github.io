@@ -21,7 +21,7 @@
 <main class="shell">{{ content }}</main>
 <footer class="shell foot"><span>© LessXi　·　从 Flash 到 Token</span><a href="#top" id="toTop">回到顶部</a></footer>
 <dialog id="bio" aria-labelledby="bioheading"><button class="close" aria-label="关闭">×</button>
-<h2 id="bioheading">关于这本手记</h2><p>我是 LessXi，做过智能手表的存储驱动和硬件适配。以前关心一个读请求花了多久，现在也好奇模型为了回答一句话，究竟发起了多少次这样的请求。</p><p>我从 llama.cpp 开始学起。这里会保留那些想错的地方，也会把能复现的实验和源码放在一起。</p><p><a class="home-link" href="https://github.com/LessXi" rel="me">GitHub · LessXi</a></p></dialog>
+<h2 id="bioheading">关于这本手记</h2><p>从 llama.cpp 学起，记下我做过的实验和一路上遇到的问题。</p><p><a class="home-link" href="https://github.com/LessXi" rel="me">GitHub · LessXi</a></p></dialog>
 <dialog id="find" aria-labelledby="sheading"><button class="close" aria-label="关闭">×</button><h2 id="sheading">搜索文章</h2><input type="search" id="query" aria-label="搜索标题、摘要或标签" placeholder="搜索标题、摘要或标签" autocomplete="off"><div class="results" aria-live="polite">
 {% for post in site.posts %}<a href="{{ post.url }}" data-info="{{ post.tags | join: ' ' | escape }} {{ post.description | escape }}">{{ post.title | escape }}</a>{% endfor %}
 </div><p id="none" hidden>{% if site.posts.size == 0 %}目前还没有发布文章。{% else %}没有匹配的文章，试试其他关键词。{% endif %}</p></dialog>
